@@ -1,4 +1,119 @@
 {
+  "1977": {
+    "version": "1.97.7",
+    "link": "1977",
+    "date": "12/11/2026",
+    "description": "This version adds the MariaDB connector, a node detail panel with destination preview in Monitoring, dynamic batches in range extraction, and more control over OData extractions.",
+    "news": [
+      {
+        "title_slide": "MariaDB connector (source and destination)",
+        "description": "You can now use MariaDB as a source and as a destination for your nodes, configuring everything directly from the screen.\n  •    Create and manage the connection as a source and as a destination.\n  •    Configure nodes that read from MariaDB or load into MariaDB.\n  •    Preview the source data before saving the node.",
+        "icon": "Crestone"
+      },
+      {
+        "title_slide": "Monitoring: node detail panel with destination preview",
+        "description": "Selecting a node on the Monitoring performance screen opens a side panel with its information.\n  •    Details and Preview tabs, with full-screen mode and closing with the Esc key.\n  •    Destination preview: see the first 10 rows of what was loaded (tables and files). If the execution split the load into several files, you choose which one to view, and you can refresh.\n  •    Compare with the source: query the source with the same configuration used by the execution, and show 10 rows to compare.\n  •    Tables allow you to change the column width.",
+        "icon": "clock"
+      },
+      {
+        "title_slide": "Dynamic batch by field extraction",
+        "description": "Two new ways to define ranges, so you no longer have to update them by hand.\n  •    Dynamic date: the upper limit (\"To\") is calculated from the current date on each execution. Available for tables and reports.\n  •    Values from a master table: search for an SAP master table, choose a field, optionally a condition, and see the resulting values. They are recalculated on each execution, instead of using a fixed list typed by hand. Available for tables and for text-type fields.",
+        "icon": "SAP"
+      },
+      {
+        "title_slide": "OData and Dynamics: more extraction control",
+        "description": "•    Page Size in all OData nodes: define how many records are requested per request, useful for slow services.\n  •    Maximum wait time (minutes) in OData and Dynamics nodes.\n  •    Total limit with $top: a $top in the entity URL limits the total number of records, and the extraction stops when it is reached.\n  •    SAP ODP services: paging is done by SAP, which extracts the data once and delivers it in pages, instead of repeating the extraction for each page.",
+        "icon": "OData"
+      }
+    ]
+  },
+  "1976": {
+    "version": "1.97.6",
+    "link": "1976",
+    "date": "12/11/2026",
+    "description": "This version enables parallel extraction from SAP and allows you to control report timeout settings.",
+    "news": [
+      {
+        "title_slide": "Parallel extraction",
+        "description": "You can now run multiple SAP extractions simultaneously.\n  •    New Parallel Extraction option in the tenant configuration, which can be enabled individually for each tenant.\n  •    When enabled, you specify the number of parallel RFC connections: since each simultaneous extraction uses an SAP connection, this number determines how many can run at once.",
+        "icon": "SAP"
+      },
+      {
+        "title_slide": "Maximum report wait time",
+        "description": "Each SAP ABAP report node has its own maximum wait time setting.\n  •    Maximum wait time (minutes) field in the node configuration.\n  •    Default is 60 minutes, with a maximum of 720 (12 hours).\n  •    Useful for long-running reports that require more time.",
+        "icon": "SAP"
+      }
+    ]
+  },
+  "1975": {
+    "version": "1.97.5",
+    "link": "1975",
+    "date": "12/11/2026",
+    "description": "This version adds Amazon Redshift as a data source, allows for pre- and post-load SQL execution, extends the data replacement option to four additional destinations, and improves the Monitoring performance screen.",
+    "news": [
+      {
+        "title_slide": "Amazon Redshift as a source",
+        "description": "You can now extract data from Redshift and move it to any destination, configuring everything directly from the screen.\n  •    Connection: Enter server details and choose the TLS security mode: require (default), verify-ca, or verify-full.\n  •    Data selection: Browse by schema, table, or view, and select the columns you wish to extract.\n  •    Filters, incremental loading, and row limits: Filter data, extract only new records using a control column, and limit the number of rows.\n  •    Preview: View a sample of the data before saving the node.\n  •    Connection details: View connection settings (server, port, database, user, and TLS mode) when opening an existing connection.",
+        "icon": "Crestone"
+      },
+      {
+        "title_slide": "Pre- and post-load SQL",
+        "description": "For database destinations, you can execute custom SQL statements before and after loading data for each node.\n  •    Available for PostgreSQL, MySQL, Oracle, Sybase, DB2, SQL Server, Snowflake, Teradata, and SAP HANA.\n  •    The screen displays a warning if the SQL includes statements that modify table structures.\n  •    Crestone re-validates the SQL before execution.",
+        "icon": "Crestone"
+      },
+      {
+        "title_slide": "Data replacement for more destinations",
+        "description": "You can now choose to delete existing data before loading new data for the following destinations as well: Azure SQL Server, Amazon Redshift, Databricks, and Google BigQuery.\n  •    With the option enabled, the load replaces existing data instead of appending to it.\n  •    With the option disabled, new data is added to existing data, maintaining the previous behavior.\n  •    This is not available in Databricks when the node operates in CDC mode, as changes are applied to existing data in that scenario.\n  •    Other database destinations already supported this option.",
+        "icon": "Crestone"
+      },
+      {
+        "title_slide": "Monitoring: more comprehensive performance screen",
+        "description": "The performance screen offers a new way to view executions.\n  •    Table view: toggle between the chart view and a table.\n  •    More information per row, and the ability to expand multiple rows at once.\n  •    Filter by job name.",
+        "icon": "clock"
+      }
+    ]
+  },
+  "1974": {
+    "version": "1.97.4",
+    "link": "1974",
+    "date": "12/11/2026",
+    "description": "This version adds Databricks as a data source and destination, with Personal Access Token and OAuth2 authentication.",
+    "news": [
+      {
+        "title_slide": "Databricks as a source",
+        "description": "You can now extract data from Databricks and send it to any destination, configuring everything directly from the screen.\n  •    Connection: Specify the server and HTTP path, and choose your authentication method: Personal Access Token (PAT) or OAuth2.\n  •    These same two authentication methods are available when using Databricks as a destination.\n  •    Data selection: Browse by catalog, schema, table, or view, and select the columns you want to extract.\n  •    Preview: View a sample of the data before saving the node.",
+        "icon": "Databricks"
+      }
+    ]
+  },
+  "1973": {
+    "version": "1.97.3",
+    "link": "1973",
+    "date": "12/11/2026",
+    "description": "This version adds new data sources (Teradata, Fabric OneLake, BigQuery, and SAP BW) and expands Salesforce source capabilities.",
+    "news": [
+      {
+        "title_slide": "Teradata and Fabric OneLake as sources",
+        "description": "You can now extract data from Teradata and Fabric OneLake by configuring the connection and node directly on the screen.\n  •    Teradata: Select the database, table, and columns, or write an SQL query.\n  •    Fabric OneLake: Navigate through folders to the file; Crestone detects the format, delimiter, and header, which you can then adjust.\n  •    You can preview the data before saving the node.",
+        "icon": "Fabric"
+      },
+      {
+        "title_slide": "BigQuery as a source",
+        "description": "You can now read data from BigQuery and load it into any destination.\n  •    Connection is established using a service account (JSON file).\n  •    Select the dataset, table, and columns, or use a custom SQL query.\n  •    Preview data before saving.",
+        "icon": "GoogleBigquery"
+      },
+      {
+        "title_slide": "SAP BW as a source: InfoProviders, BEx queries, and InfoObjects",
+        "description": "Configure three types of SAP BW extraction directly on the screen.\n  •    InfoProvider, BEx query, and InfoObject master data.\n  •    Select the fields or properties to extract and view a preview.",
+        "icon": "SAP"
+      },
+      {
+        "title_slide": "Salesforce as a source",
+        "description": "Support for Salesforce as a data source is now complete.\n  •    Choose between Production and Sandbox environments.\n  •    A successful connection test is required to create or update the connection.\n  •    Saved credentials are retained (but hidden) when editing a connection.\n  •    Source-only; it cannot be used as a destination.",
+        "icon": "Crestone"
+      }
+    ]
+  },
   "1972": {
     "version": "1.97.2",
     "link": "1972",

@@ -29,13 +29,13 @@ configuration.
 
 Go to **Settings → Parallel Extraction**.
 
-![Parallel Extraction card](/img/settings/par/a.png)
+![Parallel Extraction card](https://supa.portal.seidoranalytics.com/storage/v1/object/public/portal-assets/docs/crestone/settings/par/a.png)
 
 ### 2. Enable and edit
 
 Turn on the switch and click **Edit** to see the configuration field.
 
-![Parallel Extraction expanded with Edit](/img/settings/par/b.png)
+![Parallel Extraction expanded with Edit](https://supa.portal.seidoranalytics.com/storage/v1/object/public/portal-assets/docs/crestone/settings/par/b.png)
 
 ### 3. Number of parallel RFCs
 
@@ -43,7 +43,7 @@ In **"Number of parallel RFCs"**, enter how many `CRES_SLOT_N` destinations you 
 and registered in your SAP (a whole number, 1 or more). `CRESTONE_SERVER` is always used as a
 fallback — you don't need to count it in this number.
 
-![Number of parallel RFCs field](/img/settings/par/c.png)
+![Number of parallel RFCs field](https://supa.portal.seidoranalytics.com/storage/v1/object/public/portal-assets/docs/crestone/settings/par/c.png)
 
 ### 4. Save
 

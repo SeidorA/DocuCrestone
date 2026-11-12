@@ -11,10 +11,11 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    padding: 2em;
+    
     border-radius: 30px;
+    overflow: hidden;
     img{
-        max-width: 80%;
+        width: 100%;
         height: auto;
     }
 }

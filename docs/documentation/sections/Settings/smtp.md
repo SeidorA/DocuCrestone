@@ -26,13 +26,13 @@ has several workspaces, they all share the same SMTP configuration.
 
 Go to **Settings → Configure SMTP**.
 
-![Configure SMTP card](/img/settings/smtp/a.png)
+![Configure SMTP card](https://supa.portal.seidoranalytics.com/storage/v1/object/public/portal-assets/docs/crestone/settings/smtp/a.png)
 
 ### 2. Enable and edit
 
 Turn on the switch (**Active**) and click **Edit** to see the form.
 
-![Configure SMTP expanded form](/img/settings/smtp/b.png)
+![Configure SMTP expanded form](https://supa.portal.seidoranalytics.com/storage/v1/object/public/portal-assets/docs/crestone/settings/smtp/b.png)
 
 ### 3. Fill in the server details
 
@@ -43,7 +43,7 @@ Turn on the switch (**Active**) and click **Edit** to see the form.
 - **Admin email**: address shown as the sender of the emails.
 - **Sender name**: display name shown next to the sender email (e.g. "Crestone Alerts").
 
-![Full form with the 6 fields](/img/settings/smtp/c.png)
+![Full form with the 6 fields](https://supa.portal.seidoranalytics.com/storage/v1/object/public/portal-assets/docs/crestone/settings/smtp/c.png)
 
 ### 4. Test sending
 
@@ -51,7 +51,7 @@ Before you can save, you need to send a test email: fill in **Email** (the test'
 address) and click **Test email sending**. The **Save** button only appears once the test email
 is sent successfully.
 
-![Test sending alerts section](/img/settings/smtp/d.png)
+![Test sending alerts section](https://supa.portal.seidoranalytics.com/storage/v1/object/public/portal-assets/docs/crestone/settings/smtp/d.png)
 
 ### 5. Save
 

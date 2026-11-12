@@ -22,7 +22,7 @@ Crestone opens two different channels against different ports. Both are outbound
 from Crestone — nothing enters Crestone's network — but they work in very different ways, and
 that difference is what usually gets overlooked.
 
-![Architecture diagram: Crestone's connection to SAP](/img/setup/sap_rfc_troubleshooting/a.png)
+![Architecture diagram: Crestone's connection to SAP](https://supa.portal.seidoranalytics.com/storage/v1/object/public/portal-assets/docs/crestone/setup/sap_rfc_troubleshooting/a.png)
 
 NN is the SAP instance number (sysnr). With sysnr = 00, the ports are 3200 and 3300.
 

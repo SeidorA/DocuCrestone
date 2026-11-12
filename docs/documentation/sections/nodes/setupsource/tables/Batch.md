@@ -29,7 +29,7 @@ call to SAP. It's useful to:
 Turn on the **Enable batching** switch inside the "Batch by field" block, in the node's source
 configuration.
 
-![Enable the section](/img/node/table/batch/a.png)
+![Enable the section](https://supa.portal.seidoranalytics.com/storage/v1/object/public/portal-assets/docs/crestone/node/table/batch/a.png)
 
 ### Choose the type: Date or String
 
@@ -37,7 +37,7 @@ Only **one** batch can be configured per node, of a single type: **Date** or **S
 cannot combine types or create two batches on the same node. Switching type clears the fields
 specific to the other type (ranges, values, selected field, etc.).
 
-![Choose Date or String type](/img/node/table/batch/b.png)
+![Choose Date or String type](https://supa.portal.seidoranalytics.com/storage/v1/object/public/portal-assets/docs/crestone/node/table/batch/b.png)
 
 <Tabs>
   <TabItem value="Date" label="Date" default>
@@ -51,7 +51,7 @@ own sub-extraction against SAP.
 
 Select the date field to split by. Only fields the table reports as date type appear in the list.
 
-![Select the date field](/img/node/table/batch/c.png)
+![Select the date field](https://supa.portal.seidoranalytics.com/storage/v1/object/public/portal-assets/docs/crestone/node/table/batch/c.png)
 
 #### Date mode
 
@@ -65,7 +65,7 @@ that period according to the chosen frequency — for example, with `From=202401
 `To=20241231` and `Batch every=Month`, it generates one sub-range per month of the year (~12
 sub-extractions).
 
-![Standard mode: From, To and Batch every](/img/node/table/batch/d.png)
+![Standard mode: From, To and Batch every](https://supa.portal.seidoranalytics.com/storage/v1/object/public/portal-assets/docs/crestone/node/table/batch/d.png)
 
 ##### Custom
 
@@ -78,7 +78,7 @@ Manually enter the ranges separated by comma, in `YYYYMMDD-YYYYMMDD` format. For
 Each range in the list generates an independent sub-extraction. A range that isn't in the
 `from-to` form is discarded (it doesn't stop the extraction, but it isn't executed either).
 
-![Custom mode: comma-separated ranges](/img/node/table/batch/e.png)
+![Custom mode: comma-separated ranges](https://supa.portal.seidoranalytics.com/storage/v1/object/public/portal-assets/docs/crestone/node/table/batch/e.png)
 
 ##### Dynamic
 
@@ -87,7 +87,7 @@ field. The upper bound of the range is automatically resolved to **today's date 
 each execution** (not when the node is saved), so the range always runs from `From` up to the day
 the extraction is triggered.
 
-![Dynamic mode: From and Batch every, no To](/img/node/table/batch/f.png)
+![Dynamic mode: From and Batch every, no To](https://supa.portal.seidoranalytics.com/storage/v1/object/public/portal-assets/docs/crestone/node/table/batch/f.png)
 
 > The node shows an estimate of how many sub-extractions will be generated based on the chosen
 > mode and frequency (for example: "~12 sub-extractions (one per month) → 1 merged file").
@@ -104,7 +104,7 @@ that gets added with `AND` to the rest of the node's filters.
 Manually type the name of the field to batch by (for example `MANDT`, `WERKS`, `BUKRS`). Unlike
 the date field, there's no selector here: it's a free-text input.
 
-![Field to batch by (String)](/img/node/table/batch/g.png)
+![Field to batch by (String)](https://supa.portal.seidoranalytics.com/storage/v1/object/public/portal-assets/docs/crestone/node/table/batch/g.png)
 
 #### Values source: where the values come from
 
@@ -128,7 +128,7 @@ contains, for example:
 100, Domestic%, 0010000000-0014000000
 ```
 
-![Manual list mode](/img/node/table/batch/h.png)
+![Manual list mode](https://supa.portal.seidoranalytics.com/storage/v1/object/public/portal-assets/docs/crestone/node/table/batch/h.png)
 
 ##### Dynamic (master table)
 
@@ -153,7 +153,7 @@ Steps to configure it:
    only for checking purposes — **it isn't saved**, the actual values are resolved again on every
    job execution. The query brings up to 5000 rows and discards empty or duplicate values.
 
-![Preview values](/img/node/table/batch/i.png)
+![Preview values](https://supa.portal.seidoranalytics.com/storage/v1/object/public/portal-assets/docs/crestone/node/table/batch/i.png)
 
 If the selected field has many distinct values, the batch will generate one sub-extraction per
 value — keep the volume in mind (and use a "Where clause" to narrow it down) before using
@@ -173,7 +173,7 @@ With the **Enable batching** switch on and the type/mode configured, click **Sav
 configuration on the node. If you turn the switch off, the batch configuration is removed from the
 node automatically (there's no need to click Save for that).
 
-![Save the batch configuration](/img/node/table/batch/j.png)
+![Save the batch configuration](https://supa.portal.seidoranalytics.com/storage/v1/object/public/portal-assets/docs/crestone/node/table/batch/j.png)
 
 ---
 
