@@ -1,6 +1,6 @@
 services:
   docusaurus:
-    image: cloudseidoranalytics/docucrestone:2a447c5943ddad45fe8c926e0eb93fe71a3a5a49
+    image: cloudseidoranalytics/docucrestone:23d94e90a77964e114ad94135e84ac379a3ea1eb
     ports:
       - "3050:80"
     restart: unless-stopped
