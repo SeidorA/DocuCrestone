@@ -6,7 +6,7 @@ sidebar_position: 8
 
 # Transações SAP
 
-**Transações SAP** reproduz transações SAP sobre um arquivo do Preserve. Você digita o código da transação, preenche uma tela de seleção organizada como a do SAP e obtém a mesma lista ou o mesmo documento que o SAP mostrava, lidos do arquivo. As transações são verificadas executando-as no SAP e no Preserve e comparando os resultados; o selo de cada transação mostra o seu status.
+**Transações SAP** reproduz transações SAP sobre um arquivo do Preserve. Você digita o código da transação, preenche uma tela de seleção organizada como a do SAP e obtém a mesma lista ou o mesmo documento que o SAP mostrava, lidos do arquivo. Cada transação foi verificada executando-a no SAP e no Preserve e comparando os resultados.
 
 Abra **Preserve** → **Transações SAP**. O arquivo deve estar **Consultável**.
 
@@ -84,7 +84,7 @@ O selo **Verificado contra o SAP · N/M listas coincidem** significa que N de M 
 
 ## Transações disponíveis na versão 2.0
 
-A versão 2.0 inclui **47 transações**. Cada uma mostra o seu status de verificação com o selo descrito acima. Mais transações estão previstas para a versão 2.1.
+A versão 2.0 inclui **47 transações**, todas verificadas contra o SAP. Mais transações estão previstas para a versão 2.1.
 
 | Módulo | Código | Título |
 |---|---|---|

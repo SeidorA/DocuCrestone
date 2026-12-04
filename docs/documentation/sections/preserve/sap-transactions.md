@@ -6,7 +6,7 @@ sidebar_position: 8
 
 # SAP transactions
 
-**SAP transactions** replays SAP transactions over a Preserve archive. You type the transaction code, fill a selection screen laid out like SAP's, and get the same list or document SAP showed, read from the archive. Transactions are verified by running them in SAP and in Preserve and comparing the results; the badge on each transaction shows its status.
+**SAP transactions** replays SAP transactions over a Preserve archive. You type the transaction code, fill a selection screen laid out like SAP's, and get the same list or document SAP showed, read from the archive. Each transaction was verified by running it in SAP and in Preserve and comparing the results.
 
 Open **Preserve** → **SAP transactions**. The archive must be **Queryable**.
 
@@ -84,7 +84,7 @@ The badge **Verified against SAP · N/M lists match** means that N of M verifica
 
 ## Transactions available in version 2.0
 
-Version 2.0 includes **47 transactions**. Each one shows its verification status with the badge described above. More transactions are planned for version 2.1.
+Version 2.0 includes **47 transactions**, all verified against SAP. More transactions are planned for version 2.1.
 
 | Module | Code | Title |
 |---|---|---|
