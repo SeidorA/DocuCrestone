@@ -48,7 +48,7 @@ Preserve copies **whole tables**: all fields and all rows, without filters. You 
 2. **Choose the tables.** Tick the tables in the inventory. Preserve warns about views, operational and technical tables, and about support tables (code lists, currency decimals) the selection needs.
 3. **Set the cut-off date and the destination.** Choose where the archive lives and which read-only connection queries it.
 4. **Check before extracting.** The seven dump checks are calculated from the inventory and shown before you confirm.
-5. **Extract.** Preserve creates the Crestone jobs and nodes, runs them in parallel and shows the progress. See [Extractions](./extractions.md).
+5. **Extract.** Preserve creates the Crestone jobs, runs them in parallel and shows the progress. See [Extractions](./extractions.md).
 6. **Reconcile.** Each table is counted in the source and in the archive. Missing rows are listed and can be re-extracted alone.
 7. **Check in the destination.** The seven checks run again on what the destination holds.
 8. **Query.** When every table has arrived, the archive becomes **Queryable**: open SAP transactions over it, or query its tables in the destination. See [SAP transactions](./sap-transactions.md).

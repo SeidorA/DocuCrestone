@@ -73,7 +73,7 @@ Não. Ela compara a quantidade de linhas por tabela, na origem e no arquivo. Com
 
 Ainda não. Veja os destinos compatíveis em [Primeiros passos](./getting-started.md).
 
-### Posso editar os jobs e os nós que o Preserve criou?
+### Posso editar os jobs que o Preserve criou?
 
 Pode, depois de confirmar, mas não deve: alterá-los pode quebrar o arquivo. Consulte [Extrações](./extractions.md).
 

@@ -64,9 +64,9 @@ Roles created before module levels existed keep the access they had: a role with
 
 ---
 
-## The jobs and nodes of an archive
+## The jobs of an archive
 
-The jobs and nodes Preserve creates are ordinary Crestone jobs and nodes, visible in **Jobs**, **Nodes** and **Monitor** to whoever has those permissions. Editing or deleting one asks for confirmation, because it belongs to a Preserve archive. See [Extractions](./extractions.md).
+The jobs Preserve creates are ordinary Crestone jobs, visible with their nodes in **Jobs**, **Nodes** and **Monitor** to whoever has those permissions. Editing or deleting one asks for confirmation, because it belongs to a Preserve archive. See [Extractions](./extractions.md).
 
 ---
 

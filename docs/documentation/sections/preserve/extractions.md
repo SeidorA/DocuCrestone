@@ -59,28 +59,28 @@ Click **Start extraction**. Preserve shows *EXT-00N queued. Progress is shown in
 
 ## Execution plan and parallelism
 
-**How it runs** shows how the selection becomes Crestone nodes and jobs:
+**How it runs** shows how the selection is extracted:
 
-- **Nodes and lanes**: for example *42 Crestone nodes in 4 parallel lanes*.
-- **Small tables share a node**: tables of up to 10,000 records are grouped, because each node has a fixed cost of several seconds.
-- **Empty tables need no node**: they are created empty in the destination with their columns. If one has records by the time the extraction runs, it is extracted like the others.
+- **Tables and lanes**: for example *1,200 tables (12 groups of small tables) in 4 parallel lanes*.
+- **Small tables are extracted in groups**: tables of up to 10,000 records are grouped, because each read has a fixed cost of several seconds.
+- **Empty tables are not read**: they are created empty in the destination with their columns. If one has records by the time the extraction runs, it is extracted like the others.
 - **In parallel**: the number of lanes. The default is marked **(recommended)**.
-- A **duration** at the top. For SAP it is a lower bound, from the fixed cost of each node; data volume adds on top. For Oracle it is an estimate from the rows to read.
+- A **duration** at the top. For SAP it is a lower bound, from the fixed cost of each read; data volume adds on top. For Oracle it is an estimate from the rows to read.
 
 For SAP, there is one lane per **Parallel Extraction** slot configured for your organization (up to 16). Without slots, the lanes share one SAP connection, up to 4 at once. See [Parallel Extraction](../Settings/parallelExtraction.md). For Oracle, each lane is one connection to the database, up to 8.
 
-Biggest tables start first and each lane takes the next job as soon as it ends. Very large tables are read in key ranges, one node per part.
+Biggest tables start first and each lane runs one job after another. Very large tables are read in key ranges, one part at a time.
 
 ---
 
 ## How it runs in Crestone
 
-Preserve does not move data itself: it creates ordinary Crestone **jobs** and **nodes** and runs them with the same engine as **Run job**. The jobs are named like `Preserve EXT-001 · tables 0001` and their executions appear in [Monitor](../monitor.md).
+Preserve does not move data itself: it creates ordinary Crestone **jobs** and runs them with the same engine as **Run job**. A job is a set of Crestone nodes; Preserve speaks only of jobs. The jobs are named like `Preserve EXT-001 · tables 0001` and their executions appear in [Monitor](../monitor.md).
 
-These jobs and nodes are marked as part of a Preserve archive. If you edit or delete one in **Jobs** or **Nodes**, Crestone asks for confirmation: *This is part of a Preserve archive. Changing it can break the archive.* Click **Cancel** to leave it as it is, or **Change it anyway**.
+These jobs, and the nodes inside them, are marked as part of a Preserve archive. If you edit or delete one in **Jobs** or **Nodes**, Crestone asks for confirmation: *This is part of a Preserve archive. Changing it can break the archive.* Click **Cancel** to leave it as it is, or **Change it anyway**.
 
 :::warning
-Do not change or delete the jobs and nodes of an archive. They are the record of how the archive was loaded.
+Do not change or delete the jobs of an archive. They are the record of how the archive was loaded.
 :::
 
 ---
@@ -104,7 +104,7 @@ Select an extraction to see its tables: **Table**, **Left SAP**, **Arrived in th
 
 ## Reconciliation by count
 
-As each table finishes, Preserve counts the table in the source at that moment and compares it with the rows in the archive. It uses the source count, not what the nodes say they delivered, so lost rows cannot hide.
+As each table finishes, Preserve counts the table in the source at that moment and compares it with the rows in the archive. It uses the source count, not what the jobs say they delivered, so lost rows cannot hide.
 
 | Result | Meaning |
 |---|---|

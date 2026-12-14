@@ -59,28 +59,28 @@ Haz clic en **Iniciar extracción**. Preserve muestra *EXT-00N en cola. El avanc
 
 ## Plan de ejecución y paralelismo
 
-**Cómo se ejecuta** muestra cómo la selección se convierte en nodos y jobs de Crestone:
+**Cómo se ejecuta** muestra cómo se extrae la selección:
 
-- **Nodos y carriles**: por ejemplo *42 nodos de Crestone en 4 carriles en paralelo*.
-- **Las tablas pequeñas comparten un nodo**: las tablas de hasta 10.000 registros se agrupan, porque cada nodo tiene un costo fijo de varios segundos.
-- **Las tablas vacías no necesitan nodo**: se crean vacías en el destino con sus columnas. Si una tiene registros cuando se ejecuta la extracción, se extrae como las demás.
+- **Tablas y carriles**: por ejemplo *1.200 tablas (12 grupos de tablas pequeñas) en 4 carriles en paralelo*.
+- **Las tablas pequeñas se extraen en grupos**: las tablas de hasta 10.000 registros se agrupan, porque cada lectura tiene un costo fijo de varios segundos.
+- **Las tablas vacías no se leen**: se crean vacías en el destino con sus columnas. Si una tiene registros cuando se ejecuta la extracción, se extrae como las demás.
 - **En paralelo**: la cantidad de carriles. El valor por defecto está marcado **(recomendado)**.
-- Una **duración** en la parte superior. Para SAP es un mínimo, calculado a partir del costo fijo de cada nodo; el volumen de datos se suma encima. Para Oracle es una estimación a partir de las filas que hay que leer.
+- Una **duración** en la parte superior. Para SAP es un mínimo, calculado a partir del costo fijo de cada lectura; el volumen de datos se suma encima. Para Oracle es una estimación a partir de las filas que hay que leer.
 
 Para SAP, hay un carril por cada slot de **Extracción en paralelo** configurado para tu organización (hasta 16). Sin slots, los carriles comparten una conexión SAP, hasta 4 a la vez. Consulta [Extracción en paralelo](/docs/documentation/sections/Settings/parallelExtraction). Para Oracle, cada carril es una conexión a la base de datos, hasta 8.
 
-Las tablas más grandes empiezan primero y cada carril toma el siguiente job apenas termina. Las tablas muy grandes se leen en rangos de clave, un nodo por parte.
+Las tablas más grandes empiezan primero y cada carril ejecuta un job tras otro. Las tablas muy grandes se leen en rangos de clave, una parte por vez.
 
 ---
 
 ## Cómo se ejecuta en Crestone
 
-Preserve no mueve los datos por sí mismo: crea **jobs** y **nodos** comunes de Crestone y los ejecuta con el mismo motor que **Ejecutar job**. Los jobs se llaman como `Preserve EXT-001 · tables 0001` y sus ejecuciones aparecen en [Monitor](/docs/documentation/sections/monitor).
+Preserve no mueve los datos por sí mismo: crea **jobs** comunes de Crestone y los ejecuta con el mismo motor que **Ejecutar job**. Un job es un conjunto de nodos de Crestone; Preserve solo habla de jobs. Los jobs se llaman como `Preserve EXT-001 · tables 0001` y sus ejecuciones aparecen en [Monitor](/docs/documentation/sections/monitor).
 
-Estos jobs y nodos están marcados como parte de un archivo de Preserve. Si editas o borras uno en **Jobs** o **Nodos**, Crestone pide confirmación: *Esto es parte de un archivado de Preserve. Si lo cambias, puedes romper el archivado.* Haz clic en **Cancelar** para dejarlo como está, o en **Cambiarlo igual**.
+Estos jobs, y los nodos que contienen, están marcados como parte de un archivo de Preserve. Si editas o borras uno en **Jobs** o **Nodos**, Crestone pide confirmación: *Esto es parte de un archivado de Preserve. Si lo cambias, puedes romper el archivado.* Haz clic en **Cancelar** para dejarlo como está, o en **Cambiarlo igual**.
 
 :::warning
-No cambies ni borres los jobs y nodos de un archivo. Son el registro de cómo se cargó el archivo.
+No cambies ni borres los jobs de un archivo. Son el registro de cómo se cargó el archivo.
 :::
 
 ---
@@ -104,7 +104,7 @@ Selecciona una extracción para ver sus tablas: **Tabla**, **Salieron de SAP**, 
 
 ## Conciliación por recuento
 
-A medida que termina cada tabla, Preserve cuenta la tabla en el origen en ese momento y la compara con las filas del archivo. Usa el recuento del origen, no lo que los nodos dicen que entregaron, para que no se puedan ocultar filas perdidas.
+A medida que termina cada tabla, Preserve cuenta la tabla en el origen en ese momento y la compara con las filas del archivo. Usa el recuento del origen, no lo que los jobs dicen que entregaron, para que no se puedan ocultar filas perdidas.
 
 | Resultado | Significado |
 |---|---|

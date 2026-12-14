@@ -48,7 +48,7 @@ Preserve copia **tablas completas**: todos los campos y todas las filas, sin fil
 2. **Elige las tablas.** Marca las tablas en el inventario. Preserve avisa sobre las vistas, las tablas operativas y técnicas, y sobre las tablas de apoyo (listas de códigos, decimales por moneda) que la selección necesita.
 3. **Define la fecha de corte y el destino.** Elige dónde vive el archivo y qué conexión de solo lectura lo consulta.
 4. **Verifica antes de extraer.** Las siete verificaciones del volcado se calculan desde el inventario y se muestran antes de que confirmes.
-5. **Extrae.** Preserve crea los jobs y nodos de Crestone, los ejecuta en paralelo y muestra el avance. Consulta [Extracciones](./extractions.md).
+5. **Extrae.** Preserve crea los jobs de Crestone, los ejecuta en paralelo y muestra el avance. Consulta [Extracciones](./extractions.md).
 6. **Concilia.** Cada tabla se cuenta en el origen y en el archivo. Las filas faltantes se listan y se pueden reextraer por separado.
 7. **Verifica en el destino.** Las siete verificaciones se ejecutan de nuevo sobre lo que contiene el destino.
 8. **Consulta.** Cuando llegaron todas las tablas, el archivo pasa a **Consultable**: abre transacciones SAP sobre él o consulta sus tablas en el destino. Consulta [Transacciones SAP](./sap-transactions.md).

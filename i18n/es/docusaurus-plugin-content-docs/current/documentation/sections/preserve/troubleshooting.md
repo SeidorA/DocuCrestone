@@ -22,12 +22,12 @@ Cada tabla fallida muestra su mensaje de error debajo de su fila en **Extraccion
 
 ## "Timeout: No activity for 5 minutes"
 
-**Qué significa:** el nodo esperó datos de SAP y no llegó ninguno. La lectura en SAP se colgó o terminó sin informar a Crestone.
+**Qué significa:** el job esperó datos de SAP y no llegó ninguno. La lectura en SAP se colgó o terminó sin informar a Crestone.
 
 **Qué hacer:**
 
 1. Comprueba que SAP y el gateway estén activos, y que los procesos de trabajo de SAP no estén agotados.
-2. Comprueba que el microservicio ABAP esté en ejecución (consulta [Todos los nodos fallan tras unos 60 segundos](#todos-los-nodos-fallan-tras-unos-60-segundos)).
+2. Comprueba que el microservicio ABAP esté en ejecución (consulta [Todos los jobs fallan tras unos 60 segundos](#todos-los-jobs-fallan-tras-unos-60-segundos)).
 3. Baja **En paralelo** en el asistente, o configura slots de Extracción en paralelo para que los carriles no compartan una sola conexión. Consulta [Extracción en paralelo](/docs/documentation/sections/Settings/parallelExtraction).
 
 ---
@@ -42,11 +42,11 @@ Cada tabla fallida muestra su mensaje de error debajo de su fila en **Extraccion
 
 ---
 
-## Todos los nodos fallan tras unos 60 segundos
+## Todos los jobs fallan tras unos 60 segundos
 
-**Qué ves:** durante una extracción muy grande, todos los nodos empiezan a fallar después de unos 60 segundos, con un error de Kafka que indica que un topic está *not present in metadata*.
+**Qué ves:** durante una extracción muy grande, todos los jobs empiezan a fallar después de unos 60 segundos, con un error de Kafka que indica que un topic está *not present in metadata*.
 
-**Qué significa:** el microservicio ABAP de Crestone se quedó sin memoria de Java (heap) y dejó de responder. Los nodos no pueden publicar ni leer su estado, así que todos fallan de la misma forma.
+**Qué significa:** el microservicio ABAP de Crestone se quedó sin memoria de Java (heap) y dejó de responder. Los jobs no pueden publicar ni leer su estado, así que todos fallan de la misma forma.
 
 **Qué hacer (acción del operador):** quien opere la instalación de Crestone debe **reiniciar el microservicio ABAP y darle más memoria** (un heap de Java más grande). Luego inicia una nueva extracción con las tablas que fallaron. Para archivos muy grandes, dimensiona la memoria del microservicio antes de extraer.
 

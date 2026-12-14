@@ -73,7 +73,7 @@ No. It compares row counts per table, in the source and in the archive. It prove
 
 Not yet. See the supported destinations in [Getting started](./getting-started.md).
 
-### Can I edit the jobs and nodes Preserve created?
+### Can I edit the jobs Preserve created?
 
 You can, after confirming, but you should not: changing them can break the archive. See [Extractions](./extractions.md).
 

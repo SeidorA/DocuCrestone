@@ -64,9 +64,9 @@ Os perfis criados antes da existência dos níveis por módulo mantêm o acesso 
 
 ---
 
-## Os jobs e os nós de um arquivo
+## Os jobs de um arquivo
 
-Os jobs e os nós que o Preserve cria são jobs e nós comuns do Crestone, visíveis em **Jobs**, **Nós** e **Monitoramento** para quem tem essas permissões. Editar ou excluir um deles pede confirmação, porque ele pertence a um arquivo do Preserve. Consulte [Extrações](./extractions.md).
+Os jobs que o Preserve cria são jobs comuns do Crestone, visíveis com os seus nós em **Jobs**, **Nós** e **Monitoramento** para quem tem essas permissões. Editar ou excluir um deles pede confirmação, porque ele pertence a um arquivo do Preserve. Consulte [Extrações](./extractions.md).
 
 ---
 

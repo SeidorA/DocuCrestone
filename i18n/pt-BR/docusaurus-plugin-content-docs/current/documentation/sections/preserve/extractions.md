@@ -59,28 +59,28 @@ Clique em **Iniciar extração**. O Preserve mostra *EXT-00N na fila. O andament
 
 ## Plano de execução e paralelismo
 
-**Como é executado** mostra como a seleção se transforma em nós e jobs do Crestone:
+**Como é executado** mostra como a seleção é extraída:
 
-- **Nós e faixas**: por exemplo, *42 nós do Crestone em 4 faixas paralelas*.
-- **As tabelas pequenas compartilham um nó**: as tabelas de até 10.000 registros são agrupadas, porque cada nó tem um custo fixo de vários segundos.
-- **As tabelas vazias não precisam de nó**: elas são criadas vazias no destino, com as suas colunas. Se uma delas tiver registros no momento em que a extração for executada, ela é extraída como as demais.
+- **Tabelas e faixas**: por exemplo, *1.200 tabelas (12 grupos de tabelas pequenas) em 4 faixas paralelas*.
+- **As tabelas pequenas são extraídas em grupos**: as tabelas de até 10.000 registros são agrupadas, porque cada leitura tem um custo fixo de vários segundos.
+- **As tabelas vazias não são lidas**: elas são criadas vazias no destino, com as suas colunas. Se uma delas tiver registros no momento em que a extração for executada, ela é extraída como as demais.
 - **Em paralelo**: a quantidade de faixas. O valor padrão é marcado como **(recomendado)**.
-- Uma **duração** no topo. No SAP, é um limite inferior, calculado com o custo fixo de cada nó; o volume de dados soma-se a ele. No Oracle, é uma estimativa a partir das linhas a ler.
+- Uma **duração** no topo. No SAP, é um limite inferior, calculado com o custo fixo de cada leitura; o volume de dados soma-se a ele. No Oracle, é uma estimativa a partir das linhas a ler.
 
 No SAP, há uma faixa por slot de **Extração paralela** configurado para a sua organização (até 16). Sem slots, as faixas compartilham uma única conexão SAP, até 4 ao mesmo tempo. Consulte [Extração paralela](/docs/documentation/sections/Settings/parallelExtraction). No Oracle, cada faixa é uma conexão com o banco de dados, até 8.
 
-As maiores tabelas começam primeiro, e cada faixa pega o próximo job assim que termina o anterior. As tabelas muito grandes são lidas em intervalos de chave, com um nó por parte.
+As maiores tabelas começam primeiro, e cada faixa executa um job após o outro. As tabelas muito grandes são lidas em intervalos de chave, uma parte de cada vez.
 
 ---
 
 ## Como é executado no Crestone
 
-O Preserve não move os dados por conta própria: ele cria **jobs** e **nós** comuns do Crestone e os executa com o mesmo motor de **Executar job**. Os jobs recebem nomes como `Preserve EXT-001 · tables 0001`, e as suas execuções aparecem em [Monitoramento](/docs/documentation/sections/monitor).
+O Preserve não move os dados por conta própria: ele cria **jobs** comuns do Crestone e os executa com o mesmo motor de **Executar job**. Um job é um conjunto de nós do Crestone; o Preserve fala apenas de jobs. Os jobs recebem nomes como `Preserve EXT-001 · tables 0001`, e as suas execuções aparecem em [Monitoramento](/docs/documentation/sections/monitor).
 
-Esses jobs e nós são marcados como parte de um arquivo do Preserve. Se você editar ou excluir um deles em **Jobs** ou **Nós**, o Crestone pede confirmação: *Isto faz parte de um arquivamento do Preserve*, com o aviso *Se você alterá-lo, pode quebrar o arquivamento.* Clique em **Cancelar** para deixá-lo como está, ou em **Alterar mesmo assim**.
+Esses jobs, e os nós que eles contêm, são marcados como parte de um arquivo do Preserve. Se você editar ou excluir um deles em **Jobs** ou **Nós**, o Crestone pede confirmação: *Isto faz parte de um arquivamento do Preserve*, com o aviso *Se você alterá-lo, pode quebrar o arquivamento.* Clique em **Cancelar** para deixá-lo como está, ou em **Alterar mesmo assim**.
 
 :::warning
-Não altere nem exclua os jobs e os nós de um arquivo. Eles são o registro de como o arquivo foi carregado.
+Não altere nem exclua os jobs de um arquivo. Eles são o registro de como o arquivo foi carregado.
 :::
 
 ---
@@ -104,7 +104,7 @@ Selecione uma extração para ver as suas tabelas: **Tabela**, **Saíram do SAP*
 
 ## Conciliação por contagem
 
-À medida que cada tabela termina, o Preserve conta a tabela na origem naquele momento e compara com as linhas do arquivo. Ele usa a contagem da origem, e não o que os nós dizem ter entregado, para que nenhuma linha perdida passe despercebida.
+À medida que cada tabela termina, o Preserve conta a tabela na origem naquele momento e compara com as linhas do arquivo. Ele usa a contagem da origem, e não o que os jobs dizem ter entregado, para que nenhuma linha perdida passe despercebida.
 
 | Resultado | Significado |
 |---|---|

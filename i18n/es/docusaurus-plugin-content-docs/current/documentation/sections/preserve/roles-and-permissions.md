@@ -64,9 +64,9 @@ Los roles creados antes de que existieran los niveles de módulo conservan el ac
 
 ---
 
-## Los jobs y nodos de un archivo
+## Los jobs de un archivo
 
-Los jobs y nodos que crea Preserve son jobs y nodos comunes de Crestone, visibles en **Jobs**, **Nodos** y **Monitor** para quien tenga esos permisos. Editar o borrar uno pide confirmación, porque pertenece a un archivo de Preserve. Consulta [Extracciones](./extractions.md).
+Los jobs que crea Preserve son jobs comunes de Crestone, visibles con sus nodos en **Jobs**, **Nodos** y **Monitor** para quien tenga esos permisos. Editar o borrar uno pide confirmación, porque pertenece a un archivo de Preserve. Consulta [Extracciones](./extractions.md).
 
 ---
 

@@ -48,7 +48,7 @@ O Preserve copia **tabelas inteiras**: todos os campos e todas as linhas, sem fi
 2. **Escolha as tabelas.** Marque as tabelas no inventário. O Preserve avisa sobre views, tabelas operacionais e técnicas, e sobre as tabelas de apoio (listas de códigos, casas decimais das moedas) de que a seleção precisa.
 3. **Defina a data de corte e o destino.** Escolha onde o arquivo ficará e qual conexão somente leitura vai consultá-lo.
 4. **Verifique antes de extrair.** As sete verificações do dump são calculadas a partir do inventário e exibidas antes de você confirmar.
-5. **Extraia.** O Preserve cria os jobs e os nós do Crestone, executa-os em paralelo e mostra o andamento. Consulte [Extrações](./extractions.md).
+5. **Extraia.** O Preserve cria os jobs do Crestone, executa-os em paralelo e mostra o andamento. Consulte [Extrações](./extractions.md).
 6. **Concilie.** Cada tabela é contada na origem e no arquivo. As linhas que faltam são listadas e podem ser reextraídas sozinhas.
 7. **Verifique no destino.** As sete verificações são executadas novamente sobre o que o destino contém.
 8. **Consulte.** Quando todas as tabelas chegam, o arquivo fica **Consultável**: abra transações SAP sobre ele ou consulte as suas tabelas no destino. Consulte [Transações SAP](./sap-transactions.md).

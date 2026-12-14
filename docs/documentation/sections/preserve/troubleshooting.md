@@ -22,12 +22,12 @@ Each failed table shows its error message under its row in **Extractions**. This
 
 ## "Timeout: No activity for 5 minutes"
 
-**What it means:** the node waited for data from SAP and none arrived. The SAP read hung or ended without reporting back to Crestone.
+**What it means:** the job waited for data from SAP and none arrived. The SAP read hung or ended without reporting back to Crestone.
 
 **What to do:**
 
 1. Check that SAP and the gateway are up, and that the SAP work processes are not exhausted.
-2. Check that the ABAP microservice is running (see [All nodes fail after about 60 seconds](#all-nodes-fail-after-about-60-seconds)).
+2. Check that the ABAP microservice is running (see [All jobs fail after about 60 seconds](#all-jobs-fail-after-about-60-seconds)).
 3. Lower **In parallel** in the wizard, or configure Parallel Extraction slots so lanes do not share one connection. See [Parallel Extraction](../Settings/parallelExtraction.md).
 
 ---
@@ -42,11 +42,11 @@ Each failed table shows its error message under its row in **Extractions**. This
 
 ---
 
-## All nodes fail after about 60 seconds
+## All jobs fail after about 60 seconds
 
-**What you see:** during a very large extraction, every node starts failing after about 60 seconds, with a Kafka error that a topic is *not present in metadata*.
+**What you see:** during a very large extraction, every job starts failing after about 60 seconds, with a Kafka error that a topic is *not present in metadata*.
 
-**What it means:** the Crestone ABAP microservice ran out of Java memory (heap) and stopped answering. Nodes cannot publish or read their status, so all of them fail the same way.
+**What it means:** the Crestone ABAP microservice ran out of Java memory (heap) and stopped answering. Jobs cannot publish or read their status, so all of them fail the same way.
 
 **What to do (operator action):** whoever runs the Crestone installation must **restart the ABAP microservice and give it more memory** (a larger Java heap). Then start a new extraction with the tables that failed. For very large archives, size the microservice memory before extracting.
 

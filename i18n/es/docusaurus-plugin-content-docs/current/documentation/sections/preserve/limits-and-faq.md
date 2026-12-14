@@ -73,7 +73,7 @@ No. Compara la cantidad de filas por tabla, en el origen y en el archivo. Demues
 
 Todavía no. Consulta los destinos compatibles en [Primeros pasos](./getting-started.md).
 
-### ¿Puedo editar los jobs y nodos que creó Preserve?
+### ¿Puedo editar los jobs que creó Preserve?
 
 Puedes, después de confirmar, pero no deberías: cambiarlos puede romper el archivo. Consulta [Extracciones](./extractions.md).
 
