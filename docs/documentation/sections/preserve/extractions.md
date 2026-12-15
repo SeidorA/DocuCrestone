@@ -128,6 +128,14 @@ As each table finishes, Preserve counts the table in the source at that moment a
 
 Reconciliation proves that no rows are missing or duplicated. It does not compare the content of each value.
 
+### Values left empty
+
+Sometimes SAP stores a value that isn't of its field's type: a time field that holds `740`, or a packed number with damaged bytes. SAP itself can't show those values as a time or a number.
+
+Preserve archives the table anyway. The value stays empty in the archive, and the table's row says which field, how many values, and an example. For example: *AETIM: 6 value(s) SAP has are not a valid time and were left empty, e.g. '740'.* The table still **Matches**, because every row arrived.
+
+A packed number whose bytes are all zeros never held a value, so it stays empty without a note, like an initial date.
+
 ### Re-extract missing rows
 
 When rows are missing, the detail shows *N rows are missing* and the table **The N rows that didn't arrive**, with their key fields and a **Context** column (up to 1,000 rows per table are listed; the count says the rest).

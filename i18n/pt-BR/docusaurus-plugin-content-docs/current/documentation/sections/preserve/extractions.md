@@ -128,6 +128,14 @@ Para extrair as tabelas interrompidas, escolha-as em uma nova extração.
 
 A conciliação comprova que não há linhas faltando nem duplicadas. Ela não compara o conteúdo de cada valor.
 
+### Valores que ficaram vazios
+
+Às vezes o SAP guarda um valor que não é do tipo do seu campo: um campo de hora com `740`, ou um número compactado com bytes danificados. O próprio SAP não consegue mostrar esses valores como hora ou como número.
+
+O Preserve arquiva a tabela mesmo assim. O valor fica vazio no arquivo, e a linha da tabela diz qual campo, quantos valores e um exemplo. Por exemplo: *AETIM: 6 value(s) SAP has are not a valid time and were left empty, e.g. '740'.* A tabela continua **Coincide**, porque todas as linhas chegaram.
+
+Um número compactado com todos os bytes em zero nunca teve um valor, então fica vazio sem nota, como uma data inicial.
+
 ### Reextrair as linhas que faltam
 
 Quando faltam linhas, o detalhe mostra *Faltam N linhas* e a tabela **As N linhas que não chegaram**, com os seus campos chave e uma coluna **Contexto** (são listadas até 1.000 linhas por tabela; a contagem informa o restante).

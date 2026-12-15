@@ -128,6 +128,14 @@ A medida que termina cada tabla, Preserve cuenta la tabla en el origen en ese mo
 
 La conciliación demuestra que no faltan filas ni hay filas duplicadas. No compara el contenido de cada valor.
 
+### Valores que quedaron vacíos
+
+A veces SAP guarda un valor que no es del tipo de su campo: un campo de hora que tiene `740`, o un número empaquetado con bytes dañados. El mismo SAP no puede mostrar esos valores como hora o como número.
+
+Preserve archiva la tabla igual. El valor queda vacío en el archivo, y la fila de la tabla dice qué campo, cuántos valores y un ejemplo. Por ejemplo: *AETIM: 6 value(s) SAP has are not a valid time and were left empty, e.g. '740'.* La tabla sigue **Coincide**, porque llegaron todas las filas.
+
+Un número empaquetado con todos los bytes en cero nunca tuvo un valor, así que queda vacío sin nota, como una fecha inicial.
+
 ### Reextraer las filas faltantes
 
 Cuando faltan filas, el detalle muestra *Faltan N filas* y la tabla **Las N filas que no llegaron**, con sus campos clave y una columna **Contexto** (se listan hasta 1.000 filas por tabla; el recuento indica el resto).
