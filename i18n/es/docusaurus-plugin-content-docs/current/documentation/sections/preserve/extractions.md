@@ -95,12 +95,26 @@ La lista **Extracciones** muestra cada extracción con **Extracción**, **Archiv
 | **Completa · coincide** | Cada tabla coincide con el recuento del origen. |
 | **Completa · con diferencias** | Llegaron todas las tablas, pero al menos una tiene menos o más filas que el origen. |
 | **Fallida** | Falló al menos una tabla. El archivo no se puede consultar hasta que lleguen todas las tablas. |
+| **Detenida** | Alguien la detuvo. Lo que había llegado queda en el archivo; las tablas que no terminaron quedan **Detenida**. |
 
 Selecciona una extracción para ver sus tablas: **Tabla**, **Salieron de SAP**, **Llegaron al archivo**, **Avance**, **Diferencia**, **Tiempo** y **Resultado**, con un enlace a su **Job**. Cuando una tabla tiene un error, el mensaje aparece debajo de su fila.
 
 <!-- screenshot: detalle de una extracción con la tabla de conciliación -->
 
 ---
+
+## Detener una extracción
+
+Una extracción en curso muestra **Detener extracción** sobre sus tablas, para quien puede administrar Preserve. Después de confirmar:
+
+- No empieza ningún job nuevo y se cancelan los jobs de la extracción que están corriendo. Aparecen cancelados en [Monitor](/docs/documentation/sections/monitor).
+- La extracción queda **Detenida** en pocos segundos, igual que sus tablas que no habían terminado. Una tabla cuyos datos ya venían en camino se concilia como siempre.
+- Las tablas que llegaron quedan en el archivo. El archivo no se puede consultar, como después de una extracción fallida.
+- Una extracción detenida no vuelve a empezar cuando Crestone se reinicia.
+
+Si al detener hay una tabla leyéndose en SAP, Crestone deja de esperarla, pero el proceso de SAP sigue hasta terminar su lectura (se ve en SM50).
+
+Para extraer las tablas detenidas, elígelas en una extracción nueva.
 
 ## Conciliación por recuento
 

@@ -95,12 +95,26 @@ The **Extractions** list shows each extraction with **Extraction**, **Archive**,
 | **Complete · matches** | Every table matches the source count. |
 | **Complete · with differences** | Every table arrived, but at least one has fewer or more rows than the source. |
 | **Failed** | At least one table failed. The archive cannot be queried until every table arrives. |
+| **Stopped** | A user stopped it. What had arrived stays in the archive; the tables that didn't finish are **Stopped**. |
 
 Select an extraction to see its tables: **Table**, **Left SAP**, **Arrived in the archive**, **Progress**, **Difference**, **Time** and **Result**, with a link to its **Job**. When a table has an error, the message appears under its row.
 
 <!-- screenshot: Extraction detail with the reconciliation table -->
 
 ---
+
+## Stop an extraction
+
+A running extraction shows **Stop extraction** above its tables, for whoever can manage Preserve. After you confirm:
+
+- No new job starts, and the jobs of the extraction that are running are cancelled. They show as cancelled in [Monitor](../monitor.md).
+- The extraction ends as **Stopped** within a few seconds, and so do its tables that hadn't finished. A table whose data was already on its way is reconciled as usual.
+- The tables that had arrived stay in the archive. The archive cannot be queried, as after a failed extraction.
+- A stopped extraction does not start again when Crestone restarts.
+
+If a table is being read in SAP when you stop, Crestone stops waiting for it, but the SAP work process goes on until its read ends (you can see it in SM50).
+
+To extract the stopped tables, choose them in a new extraction.
 
 ## Reconciliation by count
 

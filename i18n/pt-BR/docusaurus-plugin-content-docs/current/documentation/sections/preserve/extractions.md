@@ -95,12 +95,26 @@ A lista **Extrações** mostra cada extração com **Extração**, **Arquivo**, 
 | **Concluída · confere** | Todas as tabelas coincidem com a contagem da origem. |
 | **Concluída · com diferenças** | Todas as tabelas chegaram, mas pelo menos uma tem menos ou mais linhas do que a origem. |
 | **Falhou** | Pelo menos uma tabela falhou. O arquivo não pode ser consultado até que todas as tabelas cheguem. |
+| **Interrompida** | Alguém a interrompeu. O que já tinha chegado fica no arquivo; as tabelas que não terminaram ficam **Interrompida**. |
 
 Selecione uma extração para ver as suas tabelas: **Tabela**, **Saíram do SAP**, **Chegaram ao arquivo**, **Andamento**, **Diferença**, **Tempo** e **Resultado**, com um link para o seu **Job**. Quando uma tabela tem um erro, a mensagem aparece abaixo da sua linha.
 
 <!-- screenshot: Detalhe da extração com a tabela de conciliação -->
 
 ---
+
+## Interromper uma extração
+
+Uma extração em andamento mostra **Interromper extração** acima das suas tabelas, para quem pode administrar o Preserve. Depois de confirmar:
+
+- Nenhum job novo começa, e os jobs da extração que estão em execução são cancelados. Eles aparecem como cancelados em [Monitoramento](/docs/documentation/sections/monitor).
+- A extração fica **Interrompida** em poucos segundos, assim como as suas tabelas que não tinham terminado. Uma tabela cujos dados já estavam a caminho é conciliada normalmente.
+- As tabelas que chegaram ficam no arquivo. O arquivo não pode ser consultado, como depois de uma extração que falhou.
+- Uma extração interrompida não recomeça quando o Crestone é reiniciado.
+
+Se, ao interromper, uma tabela estiver sendo lida no SAP, o Crestone deixa de esperar por ela, mas o processo do SAP continua até terminar a leitura (veja na SM50).
+
+Para extrair as tabelas interrompidas, escolha-as em uma nova extração.
 
 ## Conciliação por contagem
 
