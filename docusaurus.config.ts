@@ -48,7 +48,12 @@ const config: Config = {
   // may want to replace "en" with "zh-Hans".
   i18n: {
     defaultLocale: 'en',
-    locales: ['en'],
+    locales: ['en', 'es', 'pt-BR'],
+    localeConfigs: {
+      en: { label: 'English' },
+      es: { label: 'Español' },
+      'pt-BR': { label: 'Português' },
+    },
   },
 
   presets: [
@@ -122,6 +127,10 @@ const config: Config = {
           to: '/blog',
           label: 'Blog',
           position: 'left',
+        },
+        {
+          type: 'localeDropdown',
+          position: 'right',
         }
       ],
     },
