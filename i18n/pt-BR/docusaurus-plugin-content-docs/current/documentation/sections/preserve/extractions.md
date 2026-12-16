@@ -116,6 +116,18 @@ Se, ao interromper, uma tabela estiver sendo lida no SAP, o Crestone deixa de es
 
 Para extrair as tabelas interrompidas, escolha-as em uma nova extração.
 
+## Pausar e retomar uma extração
+
+Ao lado de **Interromper extração**, uma extração em andamento mostra **Pausar**, para quem pode administrar o Preserve. Não pede confirmação:
+
+- Como ao interromper, nenhum job novo começa e os que estão em execução são cancelados. Enquanto está pausada, nenhuma nova tentativa começa, nem a tentativa final.
+- A extração fica **Pausada**, com quem a pausou. As tabelas que tinham terminado ficam como estavam; as que não, esperam como **Pausadas**.
+- Uma extração pausada continua pausada quando o Crestone é reiniciado.
+
+**Retomar** roda de novo só as tabelas pausadas, cada uma desde o início: o que um job cancelado tenha chegado a carregar é substituído, e as tabelas que já estão no arquivo não rodam de novo. Se os jobs que a pausa cancelou ainda estiverem terminando, Retomar pede para tentar de novo em um momento.
+
+Uma extração pausada também pode ser interrompida com **Interromper extração**.
+
 ## Conciliação por contagem
 
 À medida que cada tabela termina, o Preserve conta a tabela na origem naquele momento e compara com as linhas do arquivo. Ele usa a contagem da origem, e não o que os jobs dizem ter entregado, para que nenhuma linha perdida passe despercebida.

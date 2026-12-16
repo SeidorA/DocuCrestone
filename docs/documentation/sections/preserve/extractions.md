@@ -116,6 +116,18 @@ If a table is being read in SAP when you stop, Crestone stops waiting for it, bu
 
 To extract the stopped tables, choose them in a new extraction.
 
+## Pause and resume an extraction
+
+Next to **Stop extraction**, a running extraction shows **Pause**, for whoever can manage Preserve. It needs no confirmation:
+
+- As when you stop it, no new job starts and the running jobs are cancelled. No try again and no final retry starts while it is paused.
+- The extraction shows as **Paused**, with who paused it. The tables that had finished stay as they are; those that hadn't wait as **Paused**.
+- A paused extraction stays paused when Crestone restarts.
+
+**Resume** runs only the paused tables again, each one from the start: what a cancelled job may have loaded is replaced, and the tables already in the archive don't run again. If the jobs the pause cancelled are still ending, Resume asks you to try again in a moment.
+
+A paused extraction can also be stopped with **Stop extraction**.
+
 ## Reconciliation by count
 
 As each table finishes, Preserve counts the table in the source at that moment and compares it with the rows in the archive. It uses the source count, not what the jobs say they delivered, so lost rows cannot hide.

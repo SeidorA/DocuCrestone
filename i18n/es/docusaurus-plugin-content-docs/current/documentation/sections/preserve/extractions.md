@@ -116,6 +116,18 @@ Si al detener hay una tabla leyéndose en SAP, Crestone deja de esperarla, pero 
 
 Para extraer las tablas detenidas, elígelas en una extracción nueva.
 
+## Pausar y reanudar una extracción
+
+Junto a **Detener extracción**, una extracción en curso muestra **Pausar**, para quien puede administrar Preserve. No pide confirmación:
+
+- Como al detenerla, no empieza ningún job nuevo y se cancelan los que están corriendo. Mientras está en pausa no arranca ningún reintento, tampoco el reintento final.
+- La extracción queda **Pausada**, con quién la pausó. Las tablas que habían terminado quedan como estaban; las que no, esperan como **Pausadas**.
+- Una extracción pausada sigue en pausa cuando Crestone se reinicia.
+
+**Reanudar** vuelve a correr solo las tablas pausadas, cada una desde el principio: lo que un job cancelado haya llegado a cargar se reemplaza, y las tablas que ya están en el archivo no vuelven a correr. Si los jobs que canceló la pausa todavía están terminando, Reanudar pide intentarlo de nuevo en un momento.
+
+Una extracción pausada también se puede detener con **Detener extracción**.
+
 ## Conciliación por recuento
 
 A medida que termina cada tabla, Preserve cuenta la tabla en el origen en ese momento y la compara con las filas del archivo. Usa el recuento del origen, no lo que los jobs dicen que entregaron, para que no se puedan ocultar filas perdidas.
